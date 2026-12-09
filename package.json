@@ -1,11 +1,14 @@
 {
-  "name": "advent-of-code-2023",
+  "name": "advent-of-code",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc -w"
+    "aoc": "tsx lib/cli.ts",
+    "check": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^18.19.67",
-    "typescript": "^5.7.2"
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
   }
 }
