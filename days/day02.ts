@@ -5,35 +5,63 @@
 //       ./aoc 2 1 -w     part 1 only, rerun on save
 //       ./aoc 2 2 -x     part 2 on the real input, no examples
 
-import { chars, lines, solution, sum } from '../lib/aoc.ts';
+import { chars, solution } from '../lib/aoc.ts';
+
 
 export default solution({
   part1(input) {
     const characters = chars(input);
     const map = ['r', 'o', 'y', 'g', 'b', 'v'];
-    let travelDistance = 0;
+    let totalTravelDistance = 0;
 
-    for (let i = 0; i < characters.length - 1; i++) {
-      const currentIndex = map.findIndex((mapChar) => mapChar === characters[i]);
-      const targetIndex = map.findIndex((mapChar) => mapChar === characters[i + 1]);
-      if (targetIndex > currentIndex) travelDistance = +targetIndex - currentIndex;
-      if (targetIndex < currentIndex) 0;
+    for (let i = 0; i < characters.length; i++) {
+      const currentIndex = i === 0 ? i : map.findIndex((mapChar) => mapChar === characters[i-1]);
+      const targetIndex = map.findIndex((mapChar) => mapChar === characters[i]);
+      let travelDistance: number;
+      if (targetIndex > currentIndex) travelDistance = targetIndex - currentIndex;
+        else travelDistance = targetIndex + 6 - currentIndex;
+      totalTravelDistance += travelDistance
     }
 
-    return 0;
+    return totalTravelDistance;
   },
 
-  // part2(input) {
-  //   const rows = lines(input);
-  //   return sum(rows.map((row) => row.length));
-  // },
+  part2(input) {
+    function convertCharToNum(char: string): number {
+      if (char === 'r') return 0;
+      if (char === 'v') return 1;
+      if (char === 'b') return 2;
+      if (char === 'g') return 3;
+      if (char === 'y') return 4;
+      if (char === 'o') return 5;
+        else return NaN
+    }
+    const characters = chars(input);
+    const map = ['r', 'o', 'y', 'g', 'b', 'v'];
+    let totalTravelDistance = 0;
+
+    characters.sort((a, b) => {
+      return convertCharToNum(a) - convertCharToNum(b)
+    })
+
+    for (let i = 0; i < characters.length; i++) {
+      const currentIndex = i === 0 ? i : map.findIndex((mapChar) => mapChar === characters[i-1]);
+      const targetIndex = map.findIndex((mapChar) => mapChar === characters[i]);
+      let travelDistance: number;
+      if (targetIndex > currentIndex) travelDistance = targetIndex - currentIndex;
+        else travelDistance = targetIndex + 6 - currentIndex;
+      totalTravelDistance += travelDistance
+    }
+
+    return totalTravelDistance;
+  },
 
   examples: [
     {
-      input: `obbvb`,
+      input: `roygbvroygbvroygbv`,
       // Fill in the answers from the puzzle text to get ✔/✘ checks:
-      part1: 16
-      // part2: 0,
+      // part1: 16
+      part2: 103
     }
   ]
 });
